@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bank Marketing Prediction</title>
+</head>
+<body>
+    <h1>Enter Customer Details</h1>
+    <form method="POST">
+        <!-- Numeric inputs -->
+        <label>Age: <input type="number" name="age" required></label><br>
+        <label>Campaign: <input type="number" name="campaign" required></label><br>
+        <label>Pdays: <input type="number" name="pdays" required></label><br>
+        <label>Previous: <input type="number" name="previous" required></label><br>
+        <label>Emp Var Rate: <input type="number" step="0.01" name="emp.var.rate" required></label><br>
+        <label>Cons Price Idx: <input type="number" step="0.01" name="cons.price.idx" required></label><br>
+        <label>Cons Conf Idx: <input type="number" step="0.01" name="cons.conf.idx" required></label><br>
+        <label>Euribor3m: <input type="number" step="0.01" name="euribor3m" required></label><br>
+        <label>Nr Employed: <input type="number" step="0.01" name="nr.employed" required></label><br>
+
+        <!-- Categorical selects -->
+        <label>Job:
+            <select name="job" required>
+                {% for opt in job_options %}
+                <option value="{{ opt }}">{{ opt }}</option>
+                {% endfor %}
+            </select>
+        </label><br>
+        <label>Marital:
+            <select name="marital" required>
+                {% for opt in marital_options %}
+                <option value="{{ opt }}">{{ opt }}</option>
+                {% endfor %}
+            </select>
+        </label><br>
+        <label>Education:
+            <select name="education" required>
+                {% for opt in education_options %}
+                <option value="{{ opt }}">{{ opt }}</option>
+                {% endfor %}
+            </select>
+        </label><br>
+        <label>Default:
+            <select name="default" required>
+                {% for opt in default_options %}
+                <option value="{{ opt }}">{{ opt }}</option>
+                {% endfor %}
+            </select>
+        </label><br>
+        <label>Housing:
+            <select name="housing" required>
+                {% for opt in housing_options %}
+                <option value="{{ opt }}">{{ opt }}</option>
+                {% endfor %}
+            </select>
+        </label><br>
+        <label>Loan:
+            <select name="loan" required>
+                {% for opt in loan_options %}
+                <option value="{{ opt }}">{{ opt }}</option>
+                {% endfor %}
+            </select>
+        </label><br>
+        <label>Contact:
+            <select name="contact" required>
+                {% for opt in contact_options %}
+                <option value="{{ opt }}">{{ opt }}</option>
+                {% endfor %}
+            </select>
+        </label><br>
+        <label>Month:
+            <select name="month" required>
+                {% for opt in month_options %}
+                <option value="{{ opt }}">{{ opt }}</option>
+                {% endfor %}
+            </select>
+        </label><br>
+        <label>Day of Week:
+            <select name="day_of_week" required>
+                {% for opt in day_of_week_options %}
+                <option value="{{ opt }}">{{ opt }}</option>
+                {% endfor %}
+            </select>
+        </label><br>
+        <label>Poutcome:
+            <select name="poutcome" required>
+                {% for opt in poutcome_options %}
+                <option value="{{ opt }}">{{ opt }}</option>
+                {% endfor %}
+            </select>
+        </label><br>
+
+        <input type="submit" value="Predict">
+    </form>
+
+    {% if prediction %}
+    <h2>Prediction: Will subscribe? {{ prediction }}</h2>
+    {% endif %}
+</body>
+</html>
